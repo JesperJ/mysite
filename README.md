@@ -1,15 +1,10 @@
-```bash
-# note home.html was copied from blog/list.html, not from the theme home.html
-diff themes/hextra/layouts/blog/list.html              layouts/home.html
-diff themes/hextra/layouts/_partials/navbar-title.html layouts/_partials/navbar-title.html
-diff themes/hextra/assets/json/search-data.json        assets/json/search-data.json
-```# Jesper Jeansson's blog
+# Jesper Jeansson's blog
 
 [![Build and deploy blog](https://github.com/JesperJ/mysite/actions/workflows/deploy.yml/badge.svg)](https://github.com/JesperJ/mysite/actions/workflows/deploy.yml)
 
 A Hugo site on the [Hextra](https://github.com/imfing/hextra) theme. Dated posts
-in `content/blog/` appear as the stream on the front page; reference material
-lives in `content/docs/`.
+in `content/blog/` appear as the stream on the front page. A `content/docs/`
+section exists but is switched off — see "The docs section" below.
 
 ## Writing
 
@@ -82,10 +77,18 @@ And note that `content/` is the vault root: anything non-hidden you drop in
 there becomes a public URL. Hugo skips dot-directories (`.trash/`, `.obsidian/`)
 and nothing else.
 
-## Writing docs pages
+## The docs section
 
-A page in `content/docs/` is the same minus `date`, plus `weight` for sidebar
-order. Use it for explanations that stay true, rather than news.
+`content/docs/` is for explanations that stay true, as opposed to the dated
+stream — sidebar navigation and a table of contents, which is what Hextra is
+best at.
+
+**It is currently switched off.** `content/docs/_index.md` carries a `build:`
+block with `render: never` and `list: never`, so the pages exist on disk but are
+absent from the site, the sitemap and the search index. To turn it on: delete
+that block and add the entry back to `menu.main` in `hugo.yaml`.
+
+A docs page is a post minus `date`, plus `weight` for sidebar order.
 
 ## The theme
 
@@ -121,7 +124,10 @@ The site is configured for **jjesper.com**, in exactly two files — `baseURL` i
 `hugo.yaml` and `static/CNAME`. To change it:
 
 ```bash
-sed -i 's/jjesper\.se/<new domain>/' hugo.yaml static/CNAME
+sed -i 's/jjesper\.com/<new domain>/' hugo.yaml static/CNAME
 ```
 
-See `GO-LIVE.md` for the DNS records and Pages settings that go with it.
+`GO-LIVE.md` records the DNS records and Pages settings used to put the site
+live, including the two things that are easy to get wrong: Cloudflare records
+must be DNS-only, and the Actions build type ignores `static/CNAME` for domain
+configuration.
