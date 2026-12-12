@@ -23,4 +23,9 @@
     opacity: 0.55;
     margin-bottom: 1.5rem;
   }
+
+  /* Hextra follows that heading with an empty 4rem spacer div, sized for the
+     large centred title it was designed for. With a quiet label it leaves a
+     hole, so collapse it. */
+  h1.hx\:text-center + div.hx\:mb-16 { margin-bottom: 0; }
 </style>
