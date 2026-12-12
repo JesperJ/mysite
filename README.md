@@ -1,4 +1,4 @@
-# Jesper Jeansson's blog
+# jjesper.com
 
 [![Build and deploy blog](https://github.com/JesperJ/mysite/actions/workflows/deploy.yml/badge.svg)](https://github.com/JesperJ/mysite/actions/workflows/deploy.yml)
 
