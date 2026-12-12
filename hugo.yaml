@@ -31,7 +31,7 @@ menu:
         type: search
 
 params:
-  description: "Systems development, IT technology, and what I build."
+  description: "Software development, IT technology, and what I build."
   navbar:
     # Shown in the navbar only; .Site.Title still names the feed and the tabs.
     title: JJ
