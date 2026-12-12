@@ -9,4 +9,18 @@
      so it reads as part of the heading. Keyed on the tag links rather than
      Hextra's utility classes, which change between releases. */
   div:has(> a[href^="/tags/"]) { margin-top: 0.45rem; }
+
+  /* Page-label headings ("Blog", "About") get the same large centred display
+     treatment as a post title, which overstates them - they label the page,
+     they are not its content. Quieten them.
+     Keyed on hx:text-center, which only the page-label h1 carries; a post's
+     own h1 has hx:mb-0 instead and is deliberately left alone. */
+  h1.hx\:text-center {
+    text-align: left;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    opacity: 0.55;
+    margin-bottom: 1.5rem;
+  }
 </style>
