@@ -1,0 +1,50 @@
+baseURL: https://jjesper.com/
+title: Jesper Jeansson
+theme: hextra
+enableRobotsTXT: true
+enableGitInfo: true
+
+# Without this a post missing `date` emits pubDate "Mon, 01 Jan 0001" into both
+# feeds. :git is the commit date - stable across deploys, unlike :fileModTime,
+# which CI resets to checkout time on every run.
+frontmatter:
+  date: ["date", "publishDate", "lastmod", ":git", ":fileModTime"]
+# Hugo keeps diacritics in slugs by default, so a note named "Kö och tråd.md" in
+# Obsidian becomes /blog/kö-och-tråd/ and percent-encodes in every link. Fold them.
+removePathAccents: true
+
+markup:
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: Blog
+      pageRef: /blog
+      weight: 1
+    - name: About
+      pageRef: /about
+      weight: 2
+    - name: Search
+      weight: 3
+      params:
+        type: search
+
+params:
+  description: "Systems development, IT technology, and what I build."
+  navbar:
+    # Shown in the navbar only; .Site.Title still names the feed and the tabs.
+    title: JJ
+    displayTitle: true
+    displayLogo: false
+  footer:
+    enable: true
+    displayCopyright: true
+    displayPoweredBy: false
+  # Read by themes/hextra/layouts/blog/list.html, which layouts/home.html copies.
+  blog:
+    list:
+      displayTags: true
+      sortBy: date
+      sortOrder: desc
+      pagerSize: 10

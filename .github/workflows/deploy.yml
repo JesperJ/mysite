@@ -1,0 +1,55 @@
+name: Build and deploy blog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  # Deliberately false: a cancelled deploy reports as failed and would turn the
+  # badge red for a healthy commit. Two quick pushes in a row must not do that.
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Hextra is a submodule; without this the build fails on a missing theme.
+          # fetch-depth 0: enableGitInfo needs real history for the :git date fallback.
+          fetch-depth: 0
+          submodules: true
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.170.1"
+          # Hextra ships precompiled CSS and no .scss, and no template calls
+          # css.Sass or css.TailwindCSS. The extended build and Dart Sass are
+          # genuinely not needed here - do not add them.
+          extended: false
+
+      - name: Build
+        run: hugo --minify
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,12 @@
+{{/* Hextra v0.13.0 emits no RSS autodiscovery link, so the feed is unfindable
+     by any reader that looks for one. This hook is Hextra's own extension
+     point - no theme layout is copied, so it carries no drift risk. */}}
+{{- with .OutputFormats.Get "rss" -}}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}" />
+{{- end -}}
+<style>
+  /* The tag row sits directly under a post title with no margin of its own,
+     so it reads as part of the heading. Keyed on the tag links rather than
+     Hextra's utility classes, which change between releases. */
+  div:has(> a[href^="/tags/"]) { margin-top: 0.45rem; }
+</style>

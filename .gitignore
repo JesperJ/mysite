@@ -1,0 +1,16 @@
+public/
+.hugo_build.lock
+static/processed_images/
+/docs/
+.superpowers/
+
+# Obsidian lives in content/. No internal slash + trailing slash = match at any depth,
+# so these cover content/.obsidian/ and content/.trash/ as well as the repo root.
+.obsidian/
+.trash/
+.direnv/
+.DS_Store
+Thumbs.db
+
+# throwaway spikes, never committed
+spike/

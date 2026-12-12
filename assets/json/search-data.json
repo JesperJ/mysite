@@ -1,0 +1,59 @@
+{{/*
+  Copied from themes/hextra/assets/json/search-data.json at Hextra v0.13.0,
+  with ONE addition: a page's taxonomy terms (tags) are appended to its
+  preamble fragment, so searching a topic finds the posts filed under it.
+  Hextra indexes only title and body content, so "ci-cd" - a tag that appears
+  nowhere in the prose - was unfindable.
+
+  Appended to the preamble rather than added as its own key, because each key
+  in `data` becomes a section in the results and a phantom "tags" section
+  would be noise.
+
+  Site assets shadow theme assets. On a Hextra bump, re-diff:
+    diff themes/hextra/assets/json/search-data.json assets/json/search-data.json
+*/}}
+{{- $indexType := site.Params.search.flexsearch.index | default "content" -}}
+
+{{- if not (in (slice "content" "summary" "heading" "title" ) $indexType) -}}
+  {{- errorf "unknown flexsearch index type: %s" $indexType -}}
+{{- end -}}
+
+{{- $pages := where .Site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- $pages = where $pages "Params.excludeSearch" "!=" true -}}
+{{- $pages = where $pages "Content" "!=" "" -}}
+
+{{- $output := dict -}}
+
+{{- range $index, $page := $pages -}}
+  {{- $pageTitle := $page.LinkTitle | default $page.File.BaseFileName -}}
+  {{- $pageLink := $page.RelPermalink -}}
+  {{- $data := partial "utils/fragments" (dict "context" $page "type" $indexType) -}}
+  {{- $terms := slice -}}
+  {{- range $taxonomy, $_ := site.Taxonomies -}}
+    {{- with index $page.Params $taxonomy -}}
+      {{- $terms = $terms | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $terms -}}
+    {{- $preamble := index $data "" | default "" -}}
+    {{- $data = $data | merge (dict "" (printf "%s %s" $preamble (delimit . " ") | strings.TrimSpace)) -}}
+  {{- end -}}
+  {{- $output = $output | merge (dict $pageLink (dict "title" $pageTitle "data" $data)) -}}
+{{- end -}}
+
+{{/* Extract glossary data entries */}}
+{{- $glossaryEntries := dict -}}
+{{- $siteData := partial "utils/hugo-compat/site-data.html" . -}}
+{{- with (index $siteData .Site.Language.Lang "termbase") -}}
+  {{- range . -}}
+    {{- $entry := cond (.abbr) (printf "%s %s %s" .abbr .term .definition) (printf "%s %s" .term .definition) -}}
+    {{- $glossaryEntries = $glossaryEntries | merge (dict .term $entry) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with site.GetPage "/glossary" -}}
+  {{- $pageTitle := .LinkTitle | default .Title | default "Glossary" -}}
+  {{- $output = $output | merge (dict .RelPermalink (dict "title" $pageTitle "data" $glossaryEntries)) -}}
+{{- end -}}
+
+{{- $output | jsonify -}}
